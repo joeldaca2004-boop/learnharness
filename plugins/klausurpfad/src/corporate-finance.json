@@ -1,0 +1,95 @@
+{
+  "id": "corporate-finance-ws26",
+  "title": "Corporate Finance WS 26/27",
+  "examDate": "2027-02-15",
+  "examDateNote": "Mitte Februar, genaues Datum offen",
+  "source": "LERNÜBERSICHT.md (Stand 09.12.2026)",
+  "hint": "In der Klausur immer gegeben, gesucht, Formel und Rechenweg aufschreiben. Nur das Ergebnis gibt bei Fehlern null Punkte. Entscheidungen begründen.",
+  "topics": [
+    {
+      "id": "kap1", "title": "Rentabilität, Liquidität und Finanzierungstheorie", "chapter": "Kap. 1", "relevance": "mittel",
+      "prereqs": [],
+      "goals": ["Rentabilität und Liquidität unterscheiden und den Zielkonflikt erklären", "Traditionelle und moderne Sicht, Shareholder Value erklären", "Vollkommener Kapitalmarkt, neoinstitutionalistische Theorie, Informationsstände einordnen"],
+      "exercises": ["Kap. 1, S. 11–32 (Erklärfragen)"],
+      "keywords": ["rentabilität", "liquidität", "shareholder", "neoklassisch", "neoinstitution", "moral hazard", "informationsstand", "return on equity", "liquidity", "eigenkapitalrentabilität", "gesamtkapitalrentabilität"]
+    },
+    {
+      "id": "grundlagen", "title": "Investitionsbegriff und Normalinvestition", "chapter": "Kap. 2", "relevance": "hoch",
+      "prereqs": [],
+      "goals": ["Investitionsarten nennen", "Zahlungsreihe aufstellen und die drei Kriterien der Normalinvestition prüfen", "Prämissen des Grundmodells und des vollkommenen Kapitalmarkts nennen"],
+      "exercises": ["Kap. 2, S. 5–11 und S. 31–32"],
+      "keywords": ["investitionsart", "investitionsbegriff", "normalinvestition", "normale investition", "zahlungsreihe", "vollkommener kapitalmarkt", "vollkommenen kapitalmarkt", "perfect capital market", "cash flow series", "prämissen des grundmodells"]
+    },
+    {
+      "id": "zeitwert", "title": "Zeitwert des Geldes: Auf- und Abzinsen", "chapter": "Kap. 2", "relevance": "hoch",
+      "prereqs": [],
+      "goals": ["Endwert und Barwert einer Zahlung berechnen (q = 1 + i)", "Kalkulationszins erklären und seinen Einfluss beurteilen"],
+      "exercises": ["Aufgabe 1 (Kap. 2, S. 20–22)", "Hausaufgabe 1 a–f (Lösung S. 2–10)"],
+      "keywords": ["aufzins", "abzins", "barwert einer zahlung", "endwert einer zahlung", "zeitwert", "kalkulationszins", "zinseszins", "diskontier", "present value", "future value", "time value", "discount", "compounding", "q = 1 + i", "zinsstruktur"]
+    },
+    {
+      "id": "renten", "title": "Renten und Rentenfaktoren", "chapter": "Kap. 2", "relevance": "hoch",
+      "prereqs": ["zeitwert"],
+      "goals": ["RBF, REF, KWF und RVF anwenden und ineinander umrechnen", "Barwert einer ewigen Rente berechnen (b / i)"],
+      "exercises": ["Aufgabe 2 (Kap. 2, S. 27–29)", "Hausaufgabe 1 a–f"],
+      "keywords": ["rente", "rentenbarwert", "rentenendwert", "rbf", "ref", "kwf", "kapitalwiedergewinnung", "rückwärtsverteilung", "ewige rente", "ewigen rente", "annuit", "perpetuity"]
+    },
+    {
+      "id": "kapitalwert", "title": "Kapitalwert", "chapter": "Kap. 3", "relevance": "hoch",
+      "prereqs": ["renten", "grundlagen"],
+      "goals": ["Kapitalwert C0 berechnen", "Akzeptanz- und Vorteilhaftigkeitskriterium anwenden und das Ergebnis interpretieren"],
+      "exercises": ["Aufgabe 3 Pack & Box AG (Kap. 3, S. 10–12)", "Hausaufgabe 2 a–d (Lösung S. 11–18)"],
+      "keywords": ["kapitalwert", "net present value", "npv", "c0", "akzeptanzkriterium", "vorteilhaftigkeit"]
+    },
+    {
+      "id": "ergaenzung", "title": "Ergänzungsinvestition und Kritik am Kapitalwert", "chapter": "Kap. 3", "relevance": "mittel",
+      "prereqs": ["kapitalwert"],
+      "goals": ["Erklären, warum die Ergänzungsinvestition beim Kapitalwert irrelevant ist", "Kritik an der Kapitalwertmethode nennen"],
+      "exercises": ["Kap. 3, S. 13–19"],
+      "keywords": ["ergänzungsinvestition", "differenzinvestition", "stuttgart", "kritik an der kapitalwert"]
+    },
+    {
+      "id": "izf", "title": "Interner Zinsfuß", "chapter": "Kap. 3", "relevance": "hoch",
+      "prereqs": ["kapitalwert"],
+      "goals": ["IZF über C0(r) = 0 berechnen (pq-Formel oder quadratische Ergänzung)", "Akzeptanzkriterium anwenden, Sonderfälle kennen"],
+      "exercises": ["Aufgabe 4 (Kap. 3, S. 26–28)", "Hausaufgabe 2 a–d"],
+      "keywords": ["interner zinsfuß", "internen zinsfuß", "interner zinsfuss", "internal rate of return", "irr", "izf", "pq-formel", "quadratische ergänzung"]
+    },
+    {
+      "id": "methodenvergleich", "title": "Wiederanlageprämisse und Methodenkonflikt", "chapter": "Kap. 3–4", "relevance": "hoch",
+      "prereqs": ["izf"],
+      "goals": ["Implizite Wiederanlageprämisse erklären", "Konflikt zwischen Kapitalwert und IZF begründen", "Prämissen aller Methoden vergleichen"],
+      "exercises": ["Kap. 3, S. 30–32", "Kap. 4, S. 6–7 und S. 15"],
+      "keywords": ["wiederanlage", "methodenkonflikt", "methodenvergleich", "reinvest", "kapitalwert und izf im vergleich"]
+    },
+    {
+      "id": "mizf", "title": "Modifizierter IZF (Baldwin)", "chapter": "Kap. 4", "relevance": "hoch",
+      "prereqs": ["methodenvergleich"],
+      "goals": ["Modifizierten IZF mit expliziter Wiederanlage berechnen", "Entscheidungsregeln und Kritik nennen"],
+      "exercises": ["Aufgabe 5 (Kap. 4, S. 13–14)", "Fallstudie A c)"],
+      "keywords": ["modifizierter interner zinsfuß", "modifizierten internen zinsfuß", "modifizierter izf", "modifizierten izf", "modifizierte izf", "modified internal rate", "mirr", "baldwin"]
+    },
+    {
+      "id": "amortisation", "title": "Dynamische Amortisationsdauer", "chapter": "Kap. 4", "relevance": "hoch",
+      "prereqs": ["kapitalwert"],
+      "goals": ["Dynamische Amortisationsdauer berechnen", "Kritik an der Amortisationsdauer nennen"],
+      "exercises": ["Aufgabe 6 (Kap. 4, S. 22–23)", "Fallstudie A d)"],
+      "keywords": ["amortisation", "payback", "a380"]
+    },
+    {
+      "id": "fallstudie", "title": "Fallstudie: alle Verfahren", "chapter": "Fallstudie A und B", "relevance": "hoch",
+      "prereqs": ["mizf", "amortisation", "ergaenzung"],
+      "goals": ["Alle Verfahren an einem Fall rechnen, Rangfolge bilden und begründen"],
+      "exercises": ["Fallstudie A (Dr. Witt, S. 4–21)", "Fallstudie B (S. 22–38)"],
+      "keywords": ["fallstudie", "dr. witt", "investitionsvergleich", "rangfolge"]
+    },
+    {
+      "id": "finanzierung", "title": "Finanzierung (Kap. 5–8)", "chapter": "Kap. 5–8", "relevance": "hoch",
+      "availableFrom": "2026-12-18",
+      "prereqs": ["kap1", "kapitalwert"],
+      "goals": ["Kapitalstruktur, Innen- und Außenfinanzierung, Kreditfinanzierung (folgt ab 18.12.2026)"],
+      "exercises": ["Folgt mit den Folien in Moodle"],
+      "keywords": ["kapitalstruktur", "innenfinanzierung", "außenfinanzierung", "aussenfinanzierung", "kreditfinanzierung", "leverage", "fremdkapital", "eigenkapitalgeber"]
+    }
+  ]
+}
