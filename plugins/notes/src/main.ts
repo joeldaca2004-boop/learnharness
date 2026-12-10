@@ -11,6 +11,7 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, t
 };
 const message = (error: unknown) => error instanceof Error ? error.message : String(error);
 const LAST_KEY = "lh-notes:last";
+const FOCUS_KEY = "lh-notes:focus";
 const dateFormat = new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" });
 
 export function activate(ctx: PluginFrontendContext): () => void {
@@ -126,6 +127,38 @@ export function activate(ctx: PluginFrontendContext): () => void {
     }
 
     search.addEventListener("input", renderList, { signal });
+
+    // Large writing area: hide list and text, use the full width, and the full
+    // screen where the browser supports it (desktop browsers, iPadOS Safari).
+    type FullscreenHost = HTMLElement & { webkitRequestFullscreen?: () => Promise<void> | void };
+    type FullscreenDocument = Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => Promise<void> | void };
+    const doc = document as FullscreenDocument;
+    const fullscreenElement = () => doc.fullscreenElement ?? doc.webkitFullscreenElement ?? null;
+    const announceFocus = () => document.dispatchEvent(new CustomEvent("notes-focus-changed"));
+    const setFocus = (on: boolean) => {
+      shell.classList.toggle("notes-focus", on);
+      try { localStorage.setItem(FOCUS_KEY, on ? "1" : "0"); } catch { /* ignore */ }
+      announceFocus();
+    };
+    shell.addEventListener("notes-toggle-focus", () => {
+      const on = !shell.classList.contains("notes-focus");
+      setFocus(on);
+      const host = shell as FullscreenHost;
+      try {
+        if (on && !fullscreenElement()) {
+          const request = host.requestFullscreen?.bind(host) ?? host.webkitRequestFullscreen?.bind(host);
+          void Promise.resolve(request?.()).catch(() => { /* not allowed: width-only focus still applies */ });
+        } else if (!on && fullscreenElement() === shell) {
+          const exit = doc.exitFullscreen?.bind(doc) ?? doc.webkitExitFullscreen?.bind(doc);
+          void Promise.resolve(exit?.()).catch(() => {});
+        }
+      } catch { /* ignore */ }
+    }, { signal });
+    const onFullscreenChange = () => { if (!fullscreenElement() && shell.classList.contains("notes-focus") && wasFullscreen) setFocus(false); wasFullscreen = fullscreenElement() === shell; };
+    let wasFullscreen = false;
+    document.addEventListener("fullscreenchange", onFullscreenChange, { signal });
+    document.addEventListener("webkitfullscreenchange", onFullscreenChange, { signal });
+    try { if (localStorage.getItem(FOCUS_KEY) === "1") shell.classList.add("notes-focus"); } catch { /* ignore */ }
     back.addEventListener("click", guarded(async () => { await close(); empty.hidden = false; renderList(); }), { signal });
 
     // Live updates from the other device (desktop app and iPad share one server).

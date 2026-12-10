@@ -26,7 +26,7 @@
 .notes-main { min-width: 0; }
 .notes-back { display: none; align-items: center; gap: 4px; margin-bottom: 10px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; padding: 4px 0; }
 .notes-empty { padding: 40px 16px; text-align: center; }
-.notes-editor { display: flex; flex-direction: column; gap: 12px; max-width: 900px; margin: 0 auto; }
+.notes-editor { display: flex; flex-direction: column; gap: 12px; max-width: 1400px; margin: 0 auto; }
 .notes-editor-head { display: flex; align-items: center; gap: 10px; }
 .notes-title { font-size: 20px; font-weight: 600; border-color: transparent; padding-left: 4px; }
 .notes-title:hover, .notes-title:focus { border-color: var(--border, #8886); }
@@ -79,3 +79,12 @@
   .notes-root:not(.notes-has-open) .notes-main { display: none; }
   .notes-back { display: inline-flex; }
 }
+
+/* Large writing area */
+.notes-shell.notes-focus .notes-root.notes-has-open { grid-template-columns: minmax(0, 1fr); padding: 0 0 40px; }
+.notes-shell.notes-focus .notes-has-open .notes-side, .notes-shell.notes-focus .notes-has-open .notes-back, .notes-shell.notes-focus .notes-has-open .notes-empty { display: none !important; }
+.notes-shell.notes-focus .notes-has-open .notes-main { display: block !important; }
+.notes-shell.notes-focus .notes-has-open .notes-text { display: none; }
+.notes-shell.notes-focus .notes-has-open .notes-editor { max-width: none; gap: 8px; }
+.notes-shell:fullscreen { overflow-y: auto; background: var(--background, #fff); padding: 8px 12px; }
+.notes-shell:-webkit-full-screen { overflow-y: auto; background: var(--background, #fff); padding: 8px 12px; }

@@ -2,7 +2,7 @@ import type { PluginFrontendContext } from "learnharness-plugin-api";
 import { eraseAlong, paintSegment, paintStroke, round, shouldAppend, strokeColor, MARKER_COLORS, PEN_COLORS } from "./ink.ts";
 import { INK_COLORS, PAGE_HEIGHT, PAGE_WIDTH, MAX_PAGES, type InkColor, type InkStroke, type Note, type NoteContent, type NotePage } from "./model.ts";
 import type { SaveResult } from "./backend.ts";
-import { ERASER, MARKER, PEN, PLUS, REDO, TRASH, UNDO, FINGER, PAPER } from "./icons.ts";
+import { ERASER, MARKER, PEN, PLUS, REDO, TRASH, UNDO, FINGER, PAPER, EXPAND, SHRINK } from "./icons.ts";
 
 export type Tool = "pen" | "marker" | "eraser";
 export type Paper = "lined" | "grid" | "blank";
@@ -144,6 +144,20 @@ export function mountEditor(container: HTMLElement, ctx: PluginFrontendContext, 
   const paperButton = toolButton("Papier: liniert / kariert / blanko", PAPER, () => {
     tools.paper = tools.paper === "lined" ? "grid" : tools.paper === "grid" ? "blank" : "lined"; toolsChanged();
   });
+  separator();
+  // Focus mode: list and text field hide, pages use the whole width (and the
+  // whole screen where the browser allows it). The view shell owns the layout.
+  const focusButton = toolButton("Große Schreibfläche", EXPAND, () => {
+    root.dispatchEvent(new CustomEvent("notes-toggle-focus", { bubbles: true }));
+  });
+  const syncFocus = () => {
+    const on = !!root.closest(".notes-focus");
+    focusButton.setAttribute("aria-pressed", String(on));
+    focusButton.title = on ? "Große Schreibfläche beenden" : "Große Schreibfläche";
+    focusButton.setAttribute("aria-label", focusButton.title);
+    focusButton.innerHTML = on ? SHRINK : EXPAND;
+  };
+  document.addEventListener("notes-focus-changed", syncFocus, { signal });
   function setTool(tool: Tool) { tools.tool = tool; toolsChanged(); }
   function toolsChanged() { storeTools(tools); renderToolbar(); for (const view of views) applyPaper(view); }
   function renderToolbar() {
@@ -375,7 +389,7 @@ export function mountEditor(container: HTMLElement, ctx: PluginFrontendContext, 
   const onHide = () => { if (document.visibilityState === "hidden") void flush(); };
   document.addEventListener("visibilitychange", onHide, { signal });
 
-  buildPages(); renderToolbar(); renderStatus();
+  buildPages(); renderToolbar(); renderStatus(); syncFocus();
   requestAnimationFrame(grow);
 
   return {

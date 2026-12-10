@@ -7,6 +7,7 @@ Ein eigener Tab für freie Notizen in LearnHarness, ähnlich GoodNotes:
 - **Handschrift**: Seiten im A4-Format mit Stift (druckempfindlich mit Apple Pencil), Textmarker,
   Radierer (ganze Striche), 4 Farben, 3 Stärken, Rückgängig/Wiederholen, liniert/kariert/blanko,
   beliebig viele Seiten.
+- **Große Schreibfläche**: Knopf rechts in der Werkzeugleiste blendet Liste und Textfeld aus und geht in den Vollbildmodus.
 - **iPad**: Der Stift schreibt, der Finger scrollt (Handballen-Schutz). Mit dem Hand-Knopf kann
   auch der Finger zeichnen.
 - **Speichern** automatisch nach jeder Änderung, eine JSON-Datei pro Notiz in
