@@ -1,0 +1,12 @@
+{
+  "name": "@learnharness/klausurpfad",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Exam learning path for LearnHarness: topics by prerequisites, grey to white as you learn.",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.cjs"
+  }
+}

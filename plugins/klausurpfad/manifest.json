@@ -1,0 +1,11 @@
+{
+  "apiVersion": 1,
+  "id": "klausurpfad",
+  "name": "Klausurpfad",
+  "version": "0.1.0",
+  "minAppVersion": "0.7.0",
+  "description": "Vorgegebener Lernpfad für eine Klausur (Corporate Finance): Themen nach Voraussetzungen, grau bis weiß je nach Lernstand aus Wissensgraph und Übungsergebnissen.",
+  "main": "main.js",
+  "backend": "backend.cjs",
+  "styles": "styles.css"
+}
