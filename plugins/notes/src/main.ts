@@ -14,7 +14,17 @@ const LAST_KEY = "lh-notes:last";
 const FOCUS_KEY = "lh-notes:focus";
 const dateFormat = new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" });
 
+/** Safari (iPadOS/macOS) lacks CanvasRenderingContext2D.isContextLost, which
+ * the app's built-in Drawing Pad calls; without it Draw fails on the iPad.
+ * A 2D context that answers calls has not been lost, so `false` is correct. */
+export function patchCanvasContextLost(): void {
+  const proto = globalThis.CanvasRenderingContext2D?.prototype as (CanvasRenderingContext2D & { isContextLost?: () => boolean }) | undefined;
+  if (proto && typeof proto.isContextLost !== "function")
+    Object.defineProperty(proto, "isContextLost", { value: () => false, configurable: true, writable: true });
+}
+
 export function activate(ctx: PluginFrontendContext): () => void {
+  patchCanvasContextLost();
   const cleanups: (() => void)[] = [];
   let current: MountedEditor | undefined;
 
